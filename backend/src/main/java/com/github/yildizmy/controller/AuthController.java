@@ -1,9 +1,12 @@
 package com.github.yildizmy.controller;
 
 import com.github.yildizmy.dto.request.LoginRequest;
+import com.github.yildizmy.dto.request.ResetPasswordRequest;
+import com.github.yildizmy.dto.request.SendOtpRequest;
 import com.github.yildizmy.dto.request.SignupRequest;
 import com.github.yildizmy.dto.response.CommandResponse;
 import com.github.yildizmy.dto.response.JwtResponse;
+import com.github.yildizmy.dto.response.OtpResponse;
 import com.github.yildizmy.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -43,5 +46,29 @@ public class AuthController {
     public ResponseEntity<CommandResponse> signup(@Valid @RequestBody SignupRequest request) {
         final CommandResponse response = authService.signup(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    /**
+     * Sends OTP code to email or phone number for password reset.
+     *
+     * @param request
+     * @return OtpResponse
+     */
+    @PostMapping("/forgot-password")
+    public ResponseEntity<OtpResponse> forgotPassword(@Valid @RequestBody SendOtpRequest request) {
+        final OtpResponse response = authService.sendPasswordResetOtp(request);
+        return ResponseEntity.ok(response);
+    }
+
+    /**
+     * Resets password using verification code.
+     *
+     * @param request
+     * @return CommandResponse
+     */
+    @PostMapping("/reset-password")
+    public ResponseEntity<CommandResponse> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        final CommandResponse response = authService.resetPassword(request);
+        return ResponseEntity.ok(response);
     }
 }

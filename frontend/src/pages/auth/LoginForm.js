@@ -1,8 +1,8 @@
 import { LoadingButton } from '@mui/lab';
-import { IconButton, InputAdornment, Stack, TextField } from '@mui/material';
+import { IconButton, InputAdornment, Link, Stack, TextField } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import Iconify from '../../components/iconify';
 import AuthService from '../../services/AuthService';
 
@@ -76,7 +76,11 @@ export default function LoginForm() {
         />
       </Stack>
 
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 2 }} />
+      <Stack direction="row" alignItems="center" justifyContent="flex-end" sx={{ my: 2 }}>
+        <Link component={RouterLink} to="/forgot-password" variant="body2" sx={{ color: 'primary.main', fontWeight: 600 }}>
+          Forgot password?
+        </Link>
+      </Stack>
 
       <LoadingButton fullWidth size="large" type="submit" variant="contained" onClick={handleSubmit}>
         Log in

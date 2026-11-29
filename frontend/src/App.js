@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import DashboardLayout from './layouts/dashboard/DashboardLayout';
+import ForgotPassword from './pages/auth/ForgotPassword';
 import Login from './pages/auth/Login';
 import Signup from './pages/auth/Signup';
 import Unauthorized from './pages/auth/Unauthorized';
@@ -17,6 +18,7 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
 
       <Route path="unauthorized" element={<PrivateRoute />}>
         <Route index element={<Unauthorized />} />

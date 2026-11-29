@@ -16,6 +16,16 @@ const signup = (body) => {
   return axios.post(url, body).then((response) => response.data);
 };
 
+const sendPasswordResetOtp = (body) => {
+  const url = '/auth/forgot-password';
+  return axios.post(url, body).then((response) => response.data);
+};
+
+const resetPassword = (body) => {
+  const url = '/auth/reset-password';
+  return axios.post(url, body).then((response) => response.data);
+};
+
 const logout = () => {
   localStorage.removeItem('user');
 };
@@ -37,6 +47,8 @@ const getCurrentUser = () => {
 const AuthService = {
   login,
   signup,
+  sendPasswordResetOtp,
+  resetPassword,
   logout,
   getCurrentUser,
 };
