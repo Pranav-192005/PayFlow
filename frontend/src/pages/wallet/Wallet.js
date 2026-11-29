@@ -86,7 +86,7 @@ export default function Wallet() {
   return (
     <>
       <Helmet>
-        <title> Wallets | e-Wallet </title>
+        <title> Wallets | PayFlow India </title>
       </Helmet>
       <Container sx={{ minWidth: '100%' }}>
         <Stack direction="row" alignItems="center" justifyContent="space-between" mb={1}>

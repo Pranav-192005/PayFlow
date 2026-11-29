@@ -38,7 +38,7 @@ export default function Login() {
   return (
     <>
       <Helmet>
-        <title> Log in | e-wallet </title>
+        <title> Log in | PayFlow India </title>
       </Helmet>
       <StyledRoot>
         <Logo

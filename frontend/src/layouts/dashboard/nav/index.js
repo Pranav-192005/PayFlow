@@ -39,6 +39,25 @@ export default function Nav({ openNav, onCloseNav }) {
       </Box>
       <NavSection data={navConfig} />
       <Box sx={{ flexGrow: 1 }} />
+      <Box sx={{ px: 2.5, pb: 3 }}>
+        <Box
+          sx={{
+            p: 2,
+            borderRadius: 2,
+            bgcolor: 'background.neutral',
+            border: '1px dashed',
+            borderColor: 'divider',
+            textAlign: 'center',
+          }}
+        >
+          <Box sx={{ fontSize: '0.75rem', fontWeight: 700, color: 'text.primary' }}>
+            PayFlow India
+          </Box>
+          <Box sx={{ fontSize: '0.7rem', color: 'text.secondary', mt: 0.25 }}>
+            Created by Pranav
+          </Box>
+        </Box>
+      </Box>
     </Scrollbar>
   );
 

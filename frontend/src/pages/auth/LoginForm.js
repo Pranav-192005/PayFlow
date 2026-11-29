@@ -8,7 +8,7 @@ import AuthService from '../../services/AuthService';
 
 export default function LoginForm() {
   const defaultValues = {
-    username: 'johndoe',
+    username: 'pranav',
     password: 'johnd@e',
   };
 

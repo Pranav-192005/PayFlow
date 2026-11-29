@@ -48,4 +48,14 @@ public class SignupRequest {
     private String aadhaarNumber;
 
     private Set<String> roles;
+
+    public SignupRequest(Long id, String firstName, String lastName, String username, String email, String password, Set<String> roles) {
+        this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.username = username;
+        this.email = email;
+        this.password = password;
+        this.roles = roles;
+    }
 }
