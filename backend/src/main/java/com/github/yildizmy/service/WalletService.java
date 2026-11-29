@@ -251,7 +251,7 @@ public class WalletService {
                 wallet.getIban(),
                 wallet.getBalance(),
                 txCount,
-                "USD"  // currency field — extendable to multi-currency in future
+                "INR"
         );
     }
 

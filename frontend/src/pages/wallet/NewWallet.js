@@ -73,7 +73,9 @@ export default function NewWallet() {
               <TextField
                 id="iban"
                 name="iban"
-                label="IBAN"
+                label="UPI ID / Account / IFSC"
+                placeholder="e.g. pranav@okicici or SBIN0001234-123456789012"
+                helperText="Enter your UPI ID (name@bank), IFSC-Account, or Bank Account Number"
                 autoComplete="iban"
                 required
                 value={formValues.iban}
@@ -82,7 +84,7 @@ export default function NewWallet() {
               <TextField
                 id="balance"
                 name="balance"
-                label="Balance"
+                label="Opening Balance (₹ INR)"
                 autoComplete="balance"
                 required
                 value={formValues.balance}

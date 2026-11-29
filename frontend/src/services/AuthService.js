@@ -3,7 +3,10 @@ import axios from './axios';
 const login = (body) => {
   const url = '/auth/login';
   return axios.post(url, body).then((response) => {
-    localStorage.setItem('user', JSON.stringify(response.data.data));
+    const userData = response.data?.data ?? response.data;
+    if (userData) {
+      localStorage.setItem('user', JSON.stringify(userData));
+    }
     return response.data;
   });
 };
@@ -17,7 +20,19 @@ const logout = () => {
   localStorage.removeItem('user');
 };
 
-const getCurrentUser = () => JSON.parse(localStorage.getItem('user'));
+const getCurrentUser = () => {
+  const raw = localStorage.getItem('user');
+  if (!raw || raw === 'undefined') {
+    localStorage.removeItem('user');
+    return null;
+  }
+  try {
+    return JSON.parse(raw);
+  } catch {
+    localStorage.removeItem('user');
+    return null;
+  }
+};
 
 const AuthService = {
   login,

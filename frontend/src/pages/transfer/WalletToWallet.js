@@ -97,7 +97,8 @@ export default function WalletToWallet() {
             <TextField
               id="toWalletIban"
               name="toWalletIban"
-              label="IBAN of Receiver Wallet"
+              label="Receiver UPI ID / Account / IFSC"
+              placeholder="e.g. receiver@upi or SBIN0001234-123456789012"
               autoComplete="toWalletIban"
               required
               value={formValues.toWalletIban}

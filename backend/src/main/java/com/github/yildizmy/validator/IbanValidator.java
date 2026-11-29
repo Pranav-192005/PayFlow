@@ -6,19 +6,40 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
+import java.util.regex.Pattern;
+
 import static com.github.yildizmy.common.Constants.*;
 
 /**
- * Used for validating IBAN numbers.
+ * Used for validating Indian payment identifiers (UPI ID, IFSC + Account, Account Number)
+ * as well as standard IBAN numbers.
  */
 @Slf4j
 @RequiredArgsConstructor
 @Component
 public class IbanValidator implements ConstraintValidator<ValidIban, String> {
 
+    private static final Pattern UPI_PATTERN = Pattern.compile("^[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}$");
+    private static final Pattern IFSC_ACCOUNT_PATTERN = Pattern.compile("^[A-Z]{4}0[A-Z0-9]{6}[- ]?[0-9]{9,18}$");
+    private static final Pattern IFSC_PATTERN = Pattern.compile("^[A-Z]{4}0[A-Z0-9]{6}$");
+    private static final Pattern ACCOUNT_NUMBER_PATTERN = Pattern.compile("^[0-9]{9,18}$");
+
     @Override
-    public boolean isValid(String iban, ConstraintValidatorContext context) {
-        String trimmed = iban.trim();
+    public boolean isValid(String identifier, ConstraintValidatorContext context) {
+        if (identifier == null || identifier.trim().isEmpty()) {
+            return false;
+        }
+        String trimmed = identifier.trim();
+
+        // Accept Indian UPI IDs, IFSC+Account, IFSC, or 9-18 digit Indian bank account numbers
+        if (UPI_PATTERN.matcher(trimmed).matches()
+                || IFSC_ACCOUNT_PATTERN.matcher(trimmed.toUpperCase()).matches()
+                || IFSC_PATTERN.matcher(trimmed.toUpperCase()).matches()
+                || ACCOUNT_NUMBER_PATTERN.matcher(trimmed).matches()) {
+            return true;
+        }
+
+        // Fallback: standard IBAN mod-97 check
         if (trimmed.length() < IBAN_MIN_SIZE || trimmed.length() > IBAN_MAX_SIZE) {
             return false;
         }

@@ -6,11 +6,11 @@ export default function Dashboard() {
   return (
     <>
       <Helmet>
-        <title> Dashboard | Minimal UI </title>
+        <title> Dashboard | PayFlow India </title>
       </Helmet>
       <Container maxWidth="xl">
         <Typography variant="h4" sx={{ mb: 5 }}>
-          Dashboard
+          Dashboard (INR ₹)
         </Typography>
         <Grid container spacing={3}>
           <Grid item xs={12} sm={6} md={3}>
@@ -20,11 +20,11 @@ export default function Dashboard() {
             </Typography>
           </Grid>
           <Grid item xs={12} sm={6} md={3}>
-            <AppWidgetSummary title="Users" total={253000} color="warning" icon={'ant-design:user-outlined'} />
+            <AppWidgetSummary title="Verified KYC Users" total={253000} color="warning" icon={'ant-design:user-outlined'} />
           </Grid>
           <Grid item xs={12} sm={6} md={3}>
             <AppWidgetSummary
-              title="Transaction Amount (total)"
+              title="Transaction Volume (₹)"
               total={1352831}
               color="info"
               icon={'ant-design:transaction-outlined'}
@@ -32,10 +32,10 @@ export default function Dashboard() {
           </Grid>
           <Grid item xs={12} sm={6} md={3}>
             <AppWidgetSummary
-              title="Transactions (monthly)"
+              title="Monthly Volume (₹)"
               total={123000}
               color="error"
-              icon={'ant-design:euro-outlined'}
+              icon={'mdi:currency-inr'}
             />
           </Grid>
         </Grid>

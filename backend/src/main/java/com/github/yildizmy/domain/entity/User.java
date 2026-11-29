@@ -42,6 +42,12 @@ public class User {
     @Column(length = 100, nullable = false)
     private String password;
 
+    @Column(length = 10)
+    private String panNumber;
+
+    @Column(length = 12)
+    private String aadhaarNumber;
+
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private Set<Wallet> wallets = new HashSet<>();
 

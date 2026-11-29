@@ -22,14 +22,15 @@ import Iconify from '../../components/iconify';
 import Scrollbar from '../../components/scrollbar';
 import AuthService from '../../services/AuthService';
 import HttpService from '../../services/HttpService';
+import { formatCurrency } from '../../utils/formatCurrency';
 import WalletListHead from './WalletListHead';
 
 const TABLE_HEAD = [
   { id: 'id', label: 'Id', alignRight: false, firstColumn: true },
   { id: 'name', label: 'Name', alignRight: false },
-  { id: 'balance', label: 'Balance', alignRight: false },
+  { id: 'balance', label: 'Balance (₹)', alignRight: false },
   { id: 'userId', label: 'User', alignRight: false },
-  { id: 'iban', label: 'IBAN', alignRight: false },
+  { id: 'iban', label: 'UPI ID / Account / IFSC', alignRight: false },
   { id: '' },
 ];
 
@@ -116,7 +117,7 @@ export default function Wallet() {
                             {id}
                           </TableCell>
                           <TableCell align="left">{name}</TableCell>
-                          <TableCell align="left">{balance}</TableCell>
+                          <TableCell align="left">{formatCurrency(balance)}</TableCell>
                           <TableCell align="left">{user.fullName}</TableCell>
                           <TableCell align="left">{iban}</TableCell>
                           <TableCell align="right">

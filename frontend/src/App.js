@@ -24,10 +24,8 @@ export default function App() {
 
       <Route path="/" element={<PrivateRoute />}>
         <Route path="" element={<DashboardLayout />}>
-          <Route path="" element={<Dashboard />}>
-            <Route element={<ProtectedRoute roles={['ROLE_USER', 'ROLE_ADMIN']} />}>
-              <Route index element={<Dashboard />} />
-            </Route>
+          <Route element={<ProtectedRoute roles={['ROLE_USER', 'ROLE_ADMIN']} />}>
+            <Route index element={<Dashboard />} />
           </Route>
 
           <Route path="wallets" element={<PrivateRoute />}>

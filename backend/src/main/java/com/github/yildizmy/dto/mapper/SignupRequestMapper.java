@@ -16,7 +16,7 @@ import java.util.List;
  * Mapper used for mapping SignupRequest fields.
  */
 @Mapper(componentModel = "spring",
-        uses = {PasswordEncoder.class, RoleService.class},
+        uses = {RoleService.class},
         injectionStrategy = InjectionStrategy.CONSTRUCTOR)
 public abstract class SignupRequestMapper {
 
@@ -37,6 +37,8 @@ public abstract class SignupRequestMapper {
     @Mapping(target = "lastName", expression = "java(org.apache.commons.text.WordUtils.capitalizeFully(dto.getLastName()))")
     @Mapping(target = "username", expression = "java(dto.getUsername().trim().toLowerCase())")
     @Mapping(target = "email", expression = "java(dto.getEmail().trim().toLowerCase())")
+    @Mapping(target = "panNumber", expression = "java(dto.getPanNumber() != null ? dto.getPanNumber().trim().toUpperCase() : null)")
+    @Mapping(target = "aadhaarNumber", expression = "java(dto.getAadhaarNumber() != null ? dto.getAadhaarNumber().trim() : null)")
     @Mapping(target = "password", ignore = true)
     @Mapping(target = "roles", ignore = true)
     public abstract User toUser(SignupRequest dto);

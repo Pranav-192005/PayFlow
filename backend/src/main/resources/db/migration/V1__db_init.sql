@@ -55,6 +55,8 @@ CREATE TABLE public."user"
     username   VARCHAR(20)  NOT NULL,
     email      VARCHAR(50)  NOT NULL,
     password   VARCHAR(100) NOT NULL,
+    pan_number VARCHAR(10),
+    aadhaar_number VARCHAR(12),
     CONSTRAINT pk_user PRIMARY KEY (id)
 );
 

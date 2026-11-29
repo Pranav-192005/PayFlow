@@ -21,13 +21,14 @@ import Label from '../../components/label';
 import Scrollbar from '../../components/scrollbar';
 import AuthService from '../../services/AuthService';
 import HttpService from '../../services/HttpService';
+import { formatCurrency } from '../../utils/formatCurrency';
 import TransactionListHead from './TransactionListHead';
 
 const TABLE_HEAD = [
   { id: 'id', label: 'Id', alignRight: false, firstColumn: true },
   { id: 'fromWallet', label: 'Sender', alignRight: false },
   { id: 'toWallet', label: 'Receiver', alignRight: false },
-  { id: 'amount', label: 'Amount', alignRight: true },
+  { id: 'amount', label: 'Amount (₹)', alignRight: true },
   { id: 'description', label: 'Description', alignRight: false },
   { id: 'createdAt', label: 'Time of Transaction', alignRight: false },
   { id: 'type', label: 'Type', alignRight: false },
@@ -113,7 +114,7 @@ export default function Transaction() {
                           </TableCell>
                           <TableCell align="left">{`${fromWallet.user.firstName} ${fromWallet.user.lastName}`}</TableCell>
                           <TableCell align="left">{`${toWallet.user.firstName} ${toWallet.user.lastName}`}</TableCell>
-                          <TableCell align="right">{amount}</TableCell>
+                          <TableCell align="right">{formatCurrency(amount)}</TableCell>
                           <TableCell align="left">{description}</TableCell>
                           <TableCell align="left">{createdAt}</TableCell>
                           <TableCell align="left">{type.name}</TableCell>

@@ -16,5 +16,7 @@ public class UserResponse {
     private String username;
     private String email;
     private String fullName;
+    private String panNumber;
+    private String aadhaarNumber;
     private Set<RoleResponse> roles;
 }

@@ -13,6 +13,8 @@ export default function SignupForm() {
     username: '',
     email: '',
     password: '',
+    panNumber: '',
+    aadhaarNumber: '',
     roles: ['ROLE_USER'],
   };
 
@@ -23,9 +25,10 @@ export default function SignupForm() {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
+    const formattedValue = name === 'panNumber' ? value.toUpperCase() : value;
     setFormValues({
       ...formValues,
-      [name]: value,
+      [name]: formattedValue,
     });
   };
 
@@ -81,10 +84,30 @@ export default function SignupForm() {
         <TextField
           id="email"
           name="email"
-          label="email"
+          label="Email"
           autoComplete="email"
           required
           value={formValues.email}
+          onChange={handleInputChange}
+        />
+        <TextField
+          id="panNumber"
+          name="panNumber"
+          label="PAN Card Number (KYC)"
+          placeholder="ABCDE1234F"
+          helperText="10-character Indian PAN (e.g. ABCDE1234F)"
+          inputProps={{ maxLength: 10 }}
+          value={formValues.panNumber}
+          onChange={handleInputChange}
+        />
+        <TextField
+          id="aadhaarNumber"
+          name="aadhaarNumber"
+          label="Aadhaar Card Number (KYC)"
+          placeholder="234567890123"
+          helperText="12-digit UIDAI Aadhaar number"
+          inputProps={{ maxLength: 12 }}
+          value={formValues.aadhaarNumber}
           onChange={handleInputChange}
         />
         <TextField

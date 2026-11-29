@@ -71,7 +71,7 @@ const WalletSummaryCard = ({ walletId }) => {
           Current Balance
         </Typography>
         <Typography variant="h4" fontWeight={700} color={balanceColor} sx={{ mt: 0.5 }}>
-          {formatCurrency(summary.balance, summary.currency || 'USD')}
+          {formatCurrency(summary.balance, summary.currency || 'INR')}
         </Typography>
 
         <Divider sx={{ my: 1.5 }} />

@@ -2,6 +2,7 @@ package com.github.yildizmy.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -39,6 +40,12 @@ public class SignupRequest {
     @Size(min = 6, max = 100, message = "{validation.user.password.length}")
     @NotBlank(message = "{validation.user.password.required}")
     private String password;
+
+    @Pattern(regexp = "^$|^[A-Z]{5}[0-9]{4}[A-Z]{1}$", message = "{validation.user.pan.format}")
+    private String panNumber;
+
+    @Pattern(regexp = "^$|^[2-9]{1}[0-9]{11}$", message = "{validation.user.aadhaar.format}")
+    private String aadhaarNumber;
 
     private Set<String> roles;
 }
