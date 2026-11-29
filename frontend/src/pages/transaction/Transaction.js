@@ -71,7 +71,8 @@ export default function Transaction() {
     const userId = AuthService.getCurrentUser()?.id;
     HttpService.getWithAuth(`/transactions/users/${userId}`)
       .then((response) => {
-        setData(response.data.content);
+        const payload = response?.data ?? response;
+        setData(payload?.content ?? []);
       })
       .catch((error) => {
         if (error?.response?.status === 401) {
