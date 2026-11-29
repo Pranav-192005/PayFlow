@@ -117,12 +117,7 @@ export default function Dashboard() {
             }}
           />
           <CardContent sx={{ p: { xs: 3, md: 4 }, position: 'relative' }}>
-            <Stack
-              direction={{ xs: 'column', md: 'row' }}
-              alignItems={{ xs: 'flex-start', md: 'center' }}
-              justifyContent="space-between"
-              spacing={3}
-            >
+            <Stack spacing={2.5}>
               <Box>
                 <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1.5 }}>
                   <Chip
@@ -149,36 +144,47 @@ export default function Dashboard() {
                 <Typography variant="h3" sx={{ fontWeight: 800, letterSpacing: '-0.02em', mb: 0.75 }}>
                   Namaste, {displayName}
                 </Typography>
-                <Typography variant="body1" sx={{ color: 'rgba(226, 232, 240, 0.85)', maxWidth: 560 }}>
+                <Typography variant="body1" sx={{ color: 'rgba(226, 232, 240, 0.85)', maxWidth: 640 }}>
                   Manage your INR wallets, UPI &amp; IFSC transfers, and real-time transaction history from one clean command center.
                 </Typography>
               </Box>
 
-              <Stack direction="row" spacing={1.5} flexWrap="wrap">
+              <Stack direction="row" alignItems="center" spacing={2} sx={{ pt: 0.5 }} flexWrap="wrap">
                 <Button
                   variant="contained"
-                  startIcon={<Iconify icon="eva:plus-fill" />}
+                  size="large"
+                  startIcon={<Iconify icon="eva:plus-circle-fill" width={20} />}
                   onClick={() => navigate('/wallets/new')}
                   sx={{
                     bgcolor: '#10B981',
                     color: '#062E22',
                     fontWeight: 700,
-                    px: 2.5,
-                    '&:hover': { bgcolor: '#34D399' },
+                    px: 3,
+                    py: 1.2,
+                    borderRadius: 2,
+                    boxShadow: '0 4px 14px rgba(16, 185, 129, 0.4)',
+                    '&:hover': { bgcolor: '#34D399', transform: 'translateY(-1px)' },
+                    transition: 'all 0.2s',
                   }}
                 >
                   New Wallet
                 </Button>
                 <Button
                   variant="outlined"
-                  startIcon={<Iconify icon="eva:paper-plane-fill" />}
+                  size="large"
+                  startIcon={<Iconify icon="eva:paper-plane-fill" width={20} />}
                   onClick={() => navigate('/transfers')}
                   sx={{
-                    borderColor: 'rgba(255,255,255,0.35)',
+                    borderColor: 'rgba(255,255,255,0.45)',
                     color: '#FFFFFF',
                     fontWeight: 600,
-                    px: 2.5,
-                    '&:hover': { borderColor: '#FFFFFF', bgcolor: 'rgba(255,255,255,0.08)' },
+                    px: 3,
+                    py: 1.2,
+                    borderRadius: 2,
+                    backdropFilter: 'blur(4px)',
+                    bgcolor: 'rgba(255,255,255,0.06)',
+                    '&:hover': { borderColor: '#FFFFFF', bgcolor: 'rgba(255,255,255,0.15)', transform: 'translateY(-1px)' },
+                    transition: 'all 0.2s',
                   }}
                 >
                   Transfer Funds
